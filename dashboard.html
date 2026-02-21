@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - BankKu</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="dashboard.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="dashboard-page">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <div class="logo">
+                <i class="fas fa-university"></i>
+                <span>BankKu</span>
+            </div>
+        </div>
+        
+        <nav class="sidebar-nav">
+            <a href="#" class="nav-item active">
+                <i class="fas fa-home"></i>
+                <span>Dashboard</span>
+            </a>
+            <a href="#" class="nav-item">
+                <i class="fas fa-wallet"></i>
+                <span>Rekening</span>
+            </a>
+            <a href="#" class="nav-item">
+                <i class="fas fa-exchange-alt"></i>
+                <span>Transfer</span>
+            </a>
+            <a href="#" class="nav-item">
+                <i class="fas fa-file-invoice-dollar"></i>
+                <span>Pembayaran</span>
+            </a>
+            <a href="#" class="nav-item">
+                <i class="fas fa-chart-line"></i>
+                <span>Investasi</span>
+            </a>
+            <a href="#" class="nav-item">
+                <i class="fas fa-credit-card"></i>
+                <span>Kartu</span>
+            </a>
+            <a href="#" class="nav-item">
+                <i class="fas fa-history"></i>
+                <span>Riwayat</span>
+            </a>
+            <a href="#" class="nav-item">
+                <i class="fas fa-cog"></i>
+                <span>Pengaturan</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <a href="#" class="nav-item" id="logoutBtn">
+                <i class="fas fa-sign-out-alt"></i>
+                <span>Keluar</span>
+            </a>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Top Bar -->
+        <header class="topbar">
+            <div class="topbar-left">
+                <button class="menu-toggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <h1>Dashboard</h1>
+            </div>
+            <div class="topbar-right">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Cari transaksi...">
+                </div>
+                <button class="notification-btn">
+                    <i class="fas fa-bell"></i>
+                    <span class="badge">3</span>
+                </button>
+                <div class="user-menu">
+                    <img src="https://ui-avatars.com/api/?name=User+BankKu&background=667eea&color=fff" alt="User">
+                    <div class="user-info">
+                        <span class="user-name" id="userName">User BankKu</span>
+                        <span class="user-role">Premium Member</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Dashboard Content -->
+        <div class="dashboard-content">
+            <!-- Quick Actions -->
+            <section class="quick-actions">
+                <button class="action-btn">
+                    <i class="fas fa-paper-plane"></i>
+                    <span>Transfer</span>
+                </button>
+                <button class="action-btn">
+                    <i class="fas fa-mobile-alt"></i>
+                    <span>Pulsa</span>
+                </button>
+                <button class="action-btn">
+                    <i class="fas fa-bolt"></i>
+                    <span>Listrik</span>
+                </button>
+                <button class="action-btn">
+                    <i class="fas fa-wifi"></i>
+                    <span>Internet</span>
+                </button>
+                <button class="action-btn">
+                    <i class="fas fa-gamepad"></i>
+                    <span>Voucher</span>
+                </button>
+                <button class="action-btn">
+                    <i class="fas fa-ellipsis-h"></i>
+                    <span>Lainnya</span>
+                </button>
+            </section>
+
+            <!-- Account Cards -->
+            <section class="account-cards">
+                <div class="account-card primary">
+                    <div class="card-header">
+                        <div>
+                            <p class="card-label">Saldo Utama</p>
+                            <h2 class="card-balance">Rp 15.750.000</h2>
+                        </div>
+                        <i class="fas fa-wallet card-icon"></i>
+                    </div>
+                    <div class="card-footer">
+                        <div class="card-info">
+                            <span>1234567890</span>
+                            <span class="card-trend positive">
+                                <i class="fas fa-arrow-up"></i> 12.5%
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="account-card savings">
+                    <div class="card-header">
+                        <div>
+                            <p class="card-label">Tabungan</p>
+                            <h2 class="card-balance">Rp 25.500.000</h2>
+                        </div>
+                        <i class="fas fa-piggy-bank card-icon"></i>
+                    </div>
+                    <div class="card-footer">
+                        <div class="card-info">
+                            <span>Bunga: 4.5% p.a.</span>
+                            <span class="card-trend positive">
+                                <i class="fas fa-arrow-up"></i> +Rp 95.625
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="account-card investment">
+                    <div class="card-header">
+                        <div>
+                            <p class="card-label">Investasi</p>
+                            <h2 class="card-balance">Rp 50.250.000</h2>
+                        </div>
+                        <i class="fas fa-chart-line card-icon"></i>
+                    </div>
+                    <div class="card-footer">
+                        <div class="card-info">
+                            <span>Portfolio</span>
+                            <span class="card-trend positive">
+                                <i class="fas fa-arrow-up"></i> 18.2%
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Stats & Transactions -->
+            <div class="dashboard-grid">
+                <!-- Spending Chart -->
+                <section class="card chart-card">
+                    <div class="card-header-section">
+                        <h3>Pengeluaran Bulan Ini</h3>
+                        <select class="month-select">
+                            <option>Februari 2026</option>
+                            <option>Januari 2026</option>
+                            <option>Desember 2025</option>
+                        </select>
+                    </div>
+                    <div class="spending-chart">
+                        <div class="chart-item">
+                            <div class="chart-bar" style="height: 80%;" data-category="Belanja"></div>
+                            <span>Belanja</span>
+                        </div>
+                        <div class="chart-item">
+                            <div class="chart-bar" style="height: 60%;" data-category="Makanan"></div>
+                            <span>Makanan</span>
+                        </div>
+                        <div class="chart-item">
+                            <div class="chart-bar" style="height: 45%;" data-category="Transport"></div>
+                            <span>Transport</span>
+                        </div>
+                        <div class="chart-item">
+                            <div class="chart-bar" style="height: 90%;" data-category="Tagihan"></div>
+                            <span>Tagihan</span>
+                        </div>
+                        <div class="chart-item">
+                            <div class="chart-bar" style="height: 35%;" data-category="Hiburan"></div>
+                            <span>Hiburan</span>
+                        </div>
+                    </div>
+                    <div class="chart-summary">
+                        <div class="summary-item">
+                            <span>Total Pengeluaran</span>
+                            <strong>Rp 8.750.000</strong>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Recent Transactions -->
+                <section class="card transactions-card">
+                    <div class="card-header-section">
+                        <h3>Transaksi Terakhir</h3>
+                        <a href="#" class="view-all">Lihat Semua</a>
+                    </div>
+                    <div class="transactions-list">
+                        <div class="transaction-item">
+                            <div class="transaction-icon expense">
+                                <i class="fas fa-shopping-cart"></i>
+                            </div>
+                            <div class="transaction-details">
+                                <h4>Tokopedia</h4>
+                                <span class="transaction-date">20 Feb 2026, 14:30</span>
+                            </div>
+                            <div class="transaction-amount expense">-Rp 1.250.000</div>
+                        </div>
+                        
+                        <div class="transaction-item">
+                            <div class="transaction-icon income">
+                                <i class="fas fa-arrow-down"></i>
+                            </div>
+                            <div class="transaction-details">
+                                <h4>Transfer Masuk</h4>
+                                <span class="transaction-date">19 Feb 2026, 09:15</span>
+                            </div>
+                            <div class="transaction-amount income">+Rp 5.000.000</div>
+                        </div>
+                        
+                        <div class="transaction-item">
+                            <div class="transaction-icon expense">
+                                <i class="fas fa-utensils"></i>
+                            </div>
+                            <div class="transaction-details">
+                                <h4>Gofood - Restoran ABC</h4>
+                                <span class="transaction-date">18 Feb 2026, 12:45</span>
+                            </div>
+                            <div class="transaction-amount expense">-Rp 125.000</div>
+                        </div>
+                        
+                        <div class="transaction-item">
+                            <div class="transaction-icon expense">
+                                <i class="fas fa-bolt"></i>
+                            </div>
+                            <div class="transaction-details">
+                                <h4>PLN - Token Listrik</h4>
+                                <span class="transaction-date">17 Feb 2026, 08:20</span>
+                            </div>
+                            <div class="transaction-amount expense">-Rp 500.000</div>
+                        </div>
+                        
+                        <div class="transaction-item">
+                            <div class="transaction-icon expense">
+                                <i class="fas fa-car"></i>
+                            </div>
+                            <div class="transaction-details">
+                                <h4>Grab - Perjalanan</h4>
+                                <span class="transaction-date">16 Feb 2026, 18:30</span>
+                            </div>
+                            <div class="transaction-amount expense">-Rp 45.000</div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Cards & Goals -->
+            <div class="bottom-grid">
+                <!-- My Cards -->
+                <section class="card my-cards-section">
+                    <div class="card-header-section">
+                        <h3>Kartu Saya</h3>
+                        <button class="add-card-btn">
+                            <i class="fas fa-plus"></i> Tambah Kartu
+                        </button>
+                    </div>
+                    <div class="cards-container">
+                        <div class="mini-card blue">
+                            <div class="mini-card-chip"></div>
+                            <div class="mini-card-number">**** 1234</div>
+                            <div class="mini-card-type">Debit Card</div>
+                        </div>
+                        <div class="mini-card purple">
+                            <div class="mini-card-chip"></div>
+                            <div class="mini-card-number">**** 5678</div>
+                            <div class="mini-card-type">Credit Card</div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Savings Goals -->
+                <section class="card goals-section">
+                    <div class="card-header-section">
+                        <h3>Target Tabungan</h3>
+                        <a href="#" class="view-all">Kelola</a>
+                    </div>
+                    <div class="goals-list">
+                        <div class="goal-item">
+                            <div class="goal-info">
+                                <h4>Liburan ke Bali</h4>
+                                <div class="goal-progress">
+                                    <div class="progress-bar">
+                                        <div class="progress-fill" style="width: 65%"></div>
+                                    </div>
+                                    <span class="progress-text">65%</span>
+                                </div>
+                            </div>
+                            <div class="goal-amount">
+                                <span class="current">Rp 6.5jt</span>
+                                <span class="target">/ Rp 10jt</span>
+                            </div>
+                        </div>
+                        <div class="goal-item">
+                            <div class="goal-info">
+                                <h4>Dana Darurat</h4>
+                                <div class="goal-progress">
+                                    <div class="progress-bar">
+                                        <div class="progress-fill" style="width: 40%"></div>
+                                    </div>
+                                    <span class="progress-text">40%</span>
+                                </div>
+                            </div>
+                            <div class="goal-amount">
+                                <span class="current">Rp 20jt</span>
+                                <span class="target">/ Rp 50jt</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <script src="dashboard.js"></script>
+</body>
+</html>

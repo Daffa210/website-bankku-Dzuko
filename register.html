@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daftar - BankKu</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="login.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="login-page">
+    <div class="login-container">
+        <div class="login-box">
+            <div class="login-header">
+                <div class="logo">
+                    <i class="fas fa-university"></i>
+                    <span>BankKu</span>
+                </div>
+                <h2>Buat Akun Baru</h2>
+                <p>Bergabunglah dengan jutaan nasabah BankKu</p>
+            </div>
+
+            <form id="registerForm" class="login-form">
+                <div class="form-group">
+                    <label for="fullName">Nama Lengkap</label>
+                    <div class="input-group">
+                        <i class="fas fa-user"></i>
+                        <input type="text" id="fullName" name="fullName" required placeholder="Masukkan nama lengkap">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <div class="input-group">
+                        <i class="fas fa-envelope"></i>
+                        <input type="email" id="email" name="email" required placeholder="email@example.com">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">Nomor Telepon</label>
+                    <div class="input-group">
+                        <i class="fas fa-phone"></i>
+                        <input type="tel" id="phone" name="phone" required placeholder="08123456789">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <div class="input-group">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="password" name="password" required placeholder="Minimal 8 karakter">
+                        <i class="fas fa-eye toggle-password"></i>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="confirmPassword">Konfirmasi Password</label>
+                    <div class="input-group">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="confirmPassword" name="confirmPassword" required placeholder="Ulangi password">
+                        <i class="fas fa-eye toggle-password-confirm"></i>
+                    </div>
+                </div>
+
+                <div class="form-options" style="display: block;">
+                    <label class="checkbox-container">
+                        <input type="checkbox" name="terms" required>
+                        <span>Saya setuju dengan <a href="#" style="color: var(--primary-color);">Syarat & Ketentuan</a> dan <a href="#" style="color: var(--primary-color);">Kebijakan Privasi</a></span>
+                    </label>
+                </div>
+
+                <button type="submit" class="btn btn-login-submit">
+                    <span>Daftar Sekarang</span>
+                    <i class="fas fa-arrow-right"></i>
+                </button>
+
+                <div class="register-link">
+                    Sudah punya akun? <a href="login.html">Masuk</a>
+                </div>
+            </form>
+        </div>
+
+        <div class="login-info">
+            <div class="info-content">
+                <h2>Mengapa Memilih BankKu?</h2>
+                <p>Dapatkan berbagai keuntungan dengan menjadi nasabah BankKu</p>
+                
+                <div class="features-list">
+                    <div class="feature-item">
+                        <i class="fas fa-gift"></i>
+                        <div>
+                            <h4>Bonus Pembukaan Rekening</h4>
+                            <p>Dapatkan bonus hingga Rp 500.000 untuk nasabah baru</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-percent"></i>
+                        <div>
+                            <h4>Bunga Kompetitif</h4>
+                            <p>Nikmati bunga tabungan hingga 4.5% per tahun</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-mobile-alt"></i>
+                        <div>
+                            <h4>Aplikasi Mobile</h4>
+                            <p>Akses mudah melalui aplikasi iOS & Android</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="back-home">
+        <a href="index.html">
+            <i class="fas fa-arrow-left"></i> Kembali ke Beranda
+        </a>
+    </div>
+
+    <script>
+        // Toggle Password Visibility
+        document.querySelector('.toggle-password').addEventListener('click', function() {
+            const passwordInput = document.getElementById('password');
+            const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+            passwordInput.setAttribute('type', type);
+            this.classList.toggle('fa-eye');
+            this.classList.toggle('fa-eye-slash');
+        });
+
+        document.querySelector('.toggle-password-confirm').addEventListener('click', function() {
+            const passwordInput = document.getElementById('confirmPassword');
+            const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+            passwordInput.setAttribute('type', type);
+            this.classList.toggle('fa-eye');
+            this.classList.toggle('fa-eye-slash');
+        });
+
+        // Register Form Submit
+        document.getElementById('registerForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+
+            if (password !== confirmPassword) {
+                alert('Password tidak cocok!');
+                return;
+            }
+
+            if (password.length < 8) {
+                alert('Password minimal 8 karakter!');
+                return;
+            }
+
+            // Simpan data (demo)
+            const fullName = document.getElementById('fullName').value;
+            localStorage.setItem('isLoggedIn', 'true');
+            localStorage.setItem('userName', fullName);
+            
+            // Show success message
+            alert('Pendaftaran berhasil! Selamat datang di BankKu');
+            
+            // Redirect ke dashboard
+            window.location.href = 'dashboard.html';
+        });
+    </script>
+</body>
+</html>
